@@ -1,17 +1,16 @@
-import java.util.HashMap;
 class Solution {
     public int maximumWealth(int[][] accounts) {
-        HashMap<Integer, Integer> map = new HashMap<>();
-        for (int i = 0; i < accounts.length; i++) {
-            int wealth = 0;
-            for (int j = 0; j < accounts[i].length; j++) {
-                wealth += accounts[i][j];
+        int max=0;
+        int n=accounts.length;
+        int k=accounts[0].length;
+        for(int i=0;i<n;i++)
+        {
+            int sum=0;
+            for(int j=0;j<k;j++)
+            {
+               sum+=accounts[i][j];
             }
-            map.put(i, wealth);
-        }
-        int max = 0;
-        for (int wealth : map.values()) {
-            max = Math.max(max, wealth);
+            max=Math.max(max,sum);
         }
         return max;
     }
